@@ -111,3 +111,7 @@ html:lang(ko) .rf-site,html:lang(ja) .rf-site,html:lang(zh-CN) .rf-site{font-fam
 .rf-guide-grid img[src$="navigator-front-final.webp"]{object-fit:contain;background:#ebe8e5}
 .rf-care-book-link{max-width:100%;white-space:normal;flex-wrap:wrap;justify-content:flex-start;gap:6px;line-height:1.4;font-size:clamp(.62rem,.75vw,.78rem);letter-spacing:.03em;text-align:left}
 @media(max-width:600px){.rf-care-book-link{font-size:.7rem;letter-spacing:.02em}}
+
+.rf-chat-bot button,.rf-chat-panel .rf-chat-quick button{min-height:44px}
+.rf-chat-bot button,.rf-chat-panel .rf-chat-quick button{padding:10px 12px}
+.rf-chat-form input{font-size:16px}

@@ -24,7 +24,13 @@ import {
   Laptop,
 } from "lucide-react";
 import { MemberBenefits, StylingGuide, CareGuide } from "./RoundTwoSections";
-import { answerChat, chatCopy, type ChatStage } from "../services/chatService";
+import {
+  answerChat,
+  chatCopy,
+  redactSensitiveChatData,
+  type ChatAudience,
+  type ChatStage,
+} from "../services/chatService";
 import { AdminPanel, statusLabel } from "./AdminPanel";
 import type { Role } from "../lib/auth/roles";
 import {
@@ -46,7 +52,13 @@ type CartItem = { id: string; qty: number; color: string; personal: boolean; var
 type Account = { name: string; email: string; role: Role };
 type Order = { number: string; createdAt: string; status: string; total: number; items: unknown[] };
 type Route = { page: string; id?: string };
-type ChatMessage = {role:"user"|"bot"; text:string; href?:string};
+type ChatMessage = {role:"user"|"bot"; text:string; actions?:{label:string;href:string}[]};
+const isSafeChatHref = (href: string) =>
+  href === "/shop" ||
+  href === "/checkout" ||
+  href === "/huong-dan-bao-quan" ||
+  href === "/#contact" ||
+  /^\/products\/[a-z0-9-]+$/.test(href);
 const base = (lang: Lang) => `/${lang}`;
 const persistLocale = (lang: Lang) => {
   document.documentElement.setAttribute("lang", lang);
@@ -388,7 +400,8 @@ export function RefolksExperience({
   const [chatInput, setChatInput] = useState("");
   const [chatTyping, setChatTyping] = useState(false);
   const [chatStage, setChatStage] = useState<ChatStage>("idle");
-  const [chatGender, setChatGender] = useState<"women"|"men"|undefined>();
+  const [chatAudience, setChatAudience] = useState<ChatAudience>();
+  const [chatHistoryLang, setChatHistoryLang] = useState<Lang | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const [modal, setModal] = useState<"zoom" | "care" | null>(null);
   const [zoomImage, setZoomImage] = useState("");
@@ -507,11 +520,24 @@ export function RefolksExperience({
   }, [cart, didHydrate]);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      try { setChatMessages(JSON.parse(sessionStorage.getItem(`refolks-chat-${lang}`)||"[]")); } catch { setChatMessages([]); }
+      sessionStorage.removeItem(`refolks-chat-${lang}`);
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(`refolks-chat-v2-${lang}`) || "[]") as ChatMessage[];
+        setChatMessages(saved.map((message) => ({
+          ...message,
+          text: message.role === "user" ? redactSensitiveChatData(message.text) : message.text,
+          actions: message.actions?.filter((item) => isSafeChatHref(item.href)),
+        })));
+      } catch { setChatMessages([]); }
+      setChatHistoryLang(lang);
     });
     return () => cancelAnimationFrame(frame);
   }, [lang]);
-  useEffect(() => { if (didHydrate) sessionStorage.setItem(`refolks-chat-${lang}`,JSON.stringify(chatMessages)); },[chatMessages,lang,didHydrate]);
+  useEffect(() => {
+    if (didHydrate && chatHistoryLang === lang) {
+      sessionStorage.setItem(`refolks-chat-v2-${lang}`, JSON.stringify(chatMessages));
+    }
+  }, [chatMessages, lang, didHydrate, chatHistoryLang]);
   useEffect(() => { if(chatOpen) chatEndRef.current?.scrollIntoView({behavior:"smooth",block:"end"}); },[chatMessages,chatOpen,chatTyping]);
   useEffect(() => {
     if (route.page !== "account" && route.page !== "community") return;
@@ -627,12 +653,20 @@ export function RefolksExperience({
   const showProduct = (p: Product) =>
     navigate(`${base(lang)}/products/${p.id}`);
   const showShop = (query = "") => navigate(`${base(lang)}/shop${query}`);
-  const sendChat = async (value:string) => {
-    const text=value.trim(); if(!text||chatTyping)return;
-    setChatMessages((current)=>[...current,{role:"user",text}]);setChatInput("");setChatTyping(true);
-    const reply=await answerChat(lang,text,chatStage,chatGender);
-    setChatMessages((current)=>[...current,{role:"bot",text:reply.text,href:reply.href}]);
-    setChatStage(reply.stage);if(reply.gender)setChatGender(reply.gender);setChatTyping(false);
+  const sendChat = async (value: string) => {
+    const text = value.trim();
+    if (!text || chatTyping) return;
+    setChatMessages((current) => [...current, { role: "user", text: redactSensitiveChatData(text) }]);
+    setChatInput("");
+    setChatTyping(true);
+    try {
+      const response = await answerChat(lang, text, chatStage, chatAudience);
+      setChatMessages((current) => [...current, { role: "bot", text: response.text, actions: response.actions }]);
+      setChatStage(response.stage);
+      setChatAudience(response.audience);
+    } finally {
+      setChatTyping(false);
+    }
   };
   const addToBag = (p: Product, count = 1) => {
     // Shop-grid quick add has no picker, so fall back to the product's own first colour/variant.
@@ -724,19 +758,6 @@ export function RefolksExperience({
     { key: "community", label: c.nav[5], href: `${base(lang)}/community` },
   ];
   const mega = (key: string) => {
-    if (key === "about")
-      return [
-        [
-          u.about,
-          [
-            [lang === "vi" ? "Câu chuyện thương hiệu" : translate("Our story", lang), `${base(lang)}/about#story`],
-            [lang === "vi" ? "Chi tiết thiết kế" : translate("Design details", lang), `${base(lang)}/about#sustainability`],
-            [lang === "vi" ? "Bền vững" : translate("Sustainability", lang), `${base(lang)}/about#sustainability`],
-            [u.news, `${base(lang)}/news`],
-            [u.contact, `${base(lang)}/contact`],
-          ],
-        ],
-      ];
     if (key === "community")
       return [[u.account, [[u.community, `${base(lang)}/community`]]]];
     if (key === "collections")
@@ -890,12 +911,12 @@ export function RefolksExperience({
             {navItems.map((item) => (
               <button
                 key={item.key}
-                onMouseEnter={() => setMenu(item.key)}
-                onFocus={() => setMenu(item.key)}
+                onMouseEnter={() => setMenu(item.key === "about" ? null : item.key)}
+                onFocus={() => setMenu(item.key === "about" ? null : item.key)}
                 onClick={() => navigate(item.href)}
               >
                 {item.label}
-                <ChevronDown size={12} />
+                {item.key !== "about" && <ChevronDown size={12} />}
               </button>
             ))}
           </nav>
@@ -935,7 +956,7 @@ export function RefolksExperience({
             </button>
           </div>
         </div>
-        {menu && (
+        {menu && menu !== "about" && (
           <div className="rf-mega" onMouseEnter={() => setMenu(menu)}>
             <div className="rf-mega-cols">
               {mega(menu).map(([heading, links]) => (
@@ -1809,9 +1830,67 @@ export function RefolksExperience({
               <X size={18} />
             </button>
           </div>
-          <div className="rf-chat-messages"><p className="rf-chat-bot">{lang === "vi" ? chatCopy.vi.greeting : lang === "en" ? chatCopy.en.greeting : translate(chatCopy.en.greeting, lang)}</p>{chatMessages.map((message,index)=><div key={index} className={message.role==="bot"?"rf-chat-bot":"rf-chat-user"}><p>{message.text}</p>{message.href&&<button onClick={()=>navigate(`${base(lang)}${message.href}`)}>{lang==="vi"?"Xem chi tiết":translate("Explore", lang)}<ArrowRight size={14}/></button>}</div>)}{chatTyping&&<small>{lang==="vi"?"Đang gõ…":translate("Typing…", lang)}</small>}<div ref={chatEndRef}/></div>
-          <div className="rf-chat-quick">{(lang === "vi" ? chatCopy.vi.quick : lang === "en" ? chatCopy.en.quick : localize(chatCopy.en.quick, lang)).map((idea)=><button key={idea} onClick={()=>sendChat(idea)}>{idea}</button>)}</div>
-          <form className="rf-chat-form" onSubmit={(e)=>{e.preventDefault();sendChat(chatInput)}}><input value={chatInput} onChange={(e)=>setChatInput(e.target.value)} placeholder={lang==="vi"?"Viết câu hỏi…":translate("Ask a question…", lang)} aria-label={lang==="vi"?"Câu hỏi":translate("Question", lang)}/><button type="submit" disabled={chatTyping} aria-label={u.submit}><ArrowRight size={18}/></button></form>
+          <div
+            className="rf-chat-messages"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions text"
+            aria-label={u.chat}
+          >
+            <p className="rf-chat-bot">{chatCopy[lang].greeting}</p>
+            {chatMessages.map((message, index) => (
+              <div
+                key={index}
+                className={message.role === "bot" ? "rf-chat-bot" : "rf-chat-user"}
+              >
+                <p>
+                  {message.text.split("\n").map((line, lineIndex) => (
+                    <span key={lineIndex}>
+                      {lineIndex > 0 && <br />}
+                      {line}
+                    </span>
+                  ))}
+                </p>
+                {message.actions
+                  ?.filter((item) => isSafeChatHref(item.href))
+                  .map((item, actionIndex) => (
+                    <button
+                      key={`${item.href}-${actionIndex}`}
+                      onClick={() => navigate(`${base(lang)}${item.href}`)}
+                    >
+                      {item.label}
+                      <ArrowRight size={14} />
+                    </button>
+                  ))}
+              </div>
+            ))}
+            {chatTyping && <small>{chatCopy[lang].typing}</small>}
+            <div ref={chatEndRef} />
+          </div>
+          <div className="rf-chat-quick">
+            {chatCopy[lang].quick.map((idea) => (
+              <button key={idea} onClick={() => sendChat(idea)}>
+                {idea}
+              </button>
+            ))}
+          </div>
+          <form
+            className="rf-chat-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              sendChat(chatInput);
+            }}
+          >
+            <input
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              placeholder={chatCopy[lang].inputPlaceholder}
+              aria-label={chatCopy[lang].inputPlaceholder}
+            />
+            <button type="submit" disabled={chatTyping} aria-label={u.submit}>
+              <ArrowRight size={18} />
+            </button>
+          </form>
         </div>
       )}
       {searchOpen && (
@@ -1858,24 +1937,34 @@ export function RefolksExperience({
               </button>
             </div>
             <div className="rf-mobile-links">
-              {navItems.map((item) => (
-                <details key={item.key}>
-                  <summary>
+              {navItems.map((item) =>
+                item.key === "about" ? (
+                  <button
+                    key={item.key}
+                    className="rf-mobile-about"
+                    onClick={() => navigate(item.href)}
+                  >
                     {item.label}
-                    <ChevronDown size={17} />
-                  </summary>
-                  <button onClick={() => navigate(item.href)}>
-                    {u.viewAll}
                   </button>
-                  {mega(item.key).flatMap(([, links]) =>
-                    (links as string[][]).map(([label, href]) => (
-                      <button key={label} onClick={() => setAnchor(href)}>
-                        {label}
-                      </button>
-                    )),
-                  )}
-                </details>
-              ))}
+                ) : (
+                  <details key={item.key}>
+                    <summary>
+                      {item.label}
+                      <ChevronDown size={17} />
+                    </summary>
+                    <button onClick={() => navigate(item.href)}>
+                      {u.viewAll}
+                    </button>
+                    {mega(item.key).flatMap(([, links]) =>
+                      (links as string[][]).map(([label, href]) => (
+                        <button key={label} onClick={() => setAnchor(href)}>
+                          {label}
+                        </button>
+                      )),
+                    )}
+                  </details>
+                ),
+              )}
             </div>
             <div className="rf-lang" aria-label="Language">{locales.map((locale, index) => <span key={locale} className="rf-lang-option"><button className={lang === locale ? "active" : ""} onClick={() => switchLang(locale)} lang={locale}>{locale === "zh-CN" ? "中文" : locale.toUpperCase()}</button>{index < locales.length - 1 && <span>/</span>}</span>)}</div>
           </div>
