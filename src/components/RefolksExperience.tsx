@@ -29,6 +29,7 @@ import {
   chatCopy,
   redactSensitiveChatData,
   type ChatAudience,
+  type ChatLocale,
   type ChatStage,
 } from "../services/chatService";
 import { AdminPanel, statusLabel } from "./AdminPanel";
@@ -401,6 +402,8 @@ export function RefolksExperience({
   const [chatTyping, setChatTyping] = useState(false);
   const [chatStage, setChatStage] = useState<ChatStage>("idle");
   const [chatAudience, setChatAudience] = useState<ChatAudience>();
+  // Language the visitor is chatting in; ambiguous messages (a product name, "ok") keep it.
+  const [chatLocale, setChatLocale] = useState<ChatLocale>(lang);
   const [chatHistoryLang, setChatHistoryLang] = useState<Lang | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const [modal, setModal] = useState<"zoom" | "care" | null>(null);
@@ -660,10 +663,11 @@ export function RefolksExperience({
     setChatInput("");
     setChatTyping(true);
     try {
-      const response = await answerChat(lang, text, chatStage, chatAudience);
+      const response = await answerChat(chatLocale, text, chatStage, chatAudience);
       setChatMessages((current) => [...current, { role: "bot", text: response.text, actions: response.actions }]);
       setChatStage(response.stage);
       setChatAudience(response.audience);
+      setChatLocale(response.locale);
     } finally {
       setChatTyping(false);
     }

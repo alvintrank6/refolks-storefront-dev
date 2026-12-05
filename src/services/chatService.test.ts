@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   answerChat,
+  chatCopy,
   containsSensitiveChatData,
   detectChatLanguage,
   redactSensitiveChatData,
@@ -9,16 +10,17 @@ import {
 describe("Refolks shopping assistant", () => {
   it("answers with the current catalogue prices and links", async () => {
     const reply = await answerChat("en", "What are the product prices?");
-    expect(reply.text).toContain("The Herald: 3,290,000 VND");
-    expect(reply.text).toContain("The Curator: 3,490,000 VND");
+    expect(reply.text).toContain("The Herald: 3,390,000 VND");
+    expect(reply.text).toContain("The Curator: 3,390,000 VND");
     expect(reply.text).toContain("The Vanguard: 3,590,000 VND");
-    expect(reply.text).toContain("The Navigator: 3,390,000 VND");
-    expect(reply.text).toContain("The Weaver: 3,090,000 VND");
+    expect(reply.text).toContain("The Navigator: 3,290,000 VND");
+    expect(reply.text).toContain("The Resilient: 3,490,000 VND");
+    expect(reply.text).toContain("The Weaver: 2,890,000 VND");
     expect(reply.text).toContain("The Sower: 2,890,000 VND");
-    expect(reply.text).toContain("The Trailblazer: 1,090,000 VND");
-    expect(reply.text).toContain("The Guardian: 1,290,000 VND");
+    expect(reply.text).toContain("The Trailblazer: 1,290,000 VND");
+    expect(reply.text).toContain("The Guardian: 1,090,000 VND");
     expect(reply.text).toContain("The Pathfinder: 890,000 VND");
-    expect(reply.text).toContain("The Envoy: 790,000 VND");
+    expect(reply.text).toContain("The Envoy: 890,000 VND");
     expect(reply.text).toContain("The Storyteller");
     expect(reply.text).toContain("Coming soon");
     expect(reply.actions[0]?.href).toBe("/shop");
@@ -105,6 +107,38 @@ describe("Refolks shopping assistant", () => {
     expect(detectChatLanguage("Bonjour, quel est le prix?", "vi")).toBe(
       "unsupported",
     );
+  });
+
+  it("answers in the visitor's language, not mixed", async () => {
+    // Vietnamese typed with or without accents.
+    for (const input of [
+      "Xin chào",
+      "xin chao shop",
+      "toi muon mua tui cho nu",
+      "Có ship tỉnh không ạ",
+      "kem",
+    ]) {
+      expect(detectChatLanguage(input, "en"), input).toBe("vi");
+    }
+    for (const input of [
+      "Hello, what bags do you have?",
+      "How much is The Herald?",
+      "For women",
+    ]) {
+      expect(detectChatLanguage(input, "vi"), input).toBe("en");
+    }
+    // A bare product name or "ok" keeps the conversation language.
+    expect(detectChatLanguage("The Herald", "vi")).toBe("vi");
+    expect(detectChatLanguage("ok", "vi")).toBe("vi");
+    expect(detectChatLanguage("The Herald", "en")).toBe("en");
+
+    const vi = await answerChat("vi", "The Resilient");
+    expect(vi.locale).toBe("vi");
+    expect(vi.text).toContain("Giá");
+    expect(vi.text).toContain("3.490.000₫");
+    const style = await answerChat("vi", "kem", "style", "women");
+    expect(style.locale).toBe("vi");
+    expect(style.text).toContain(chatCopy.vi.recommendPrefix);
   });
 
   it("keeps product details in the language and Chinese script of the latest message", async () => {

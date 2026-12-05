@@ -3,6 +3,14 @@ const productImageFiles = {
   "the-curator": ["the-curator-01"],
   "the-vanguard": ["the-vanguard-01"],
   "the-navigator": ["the-navigator-01"],
+  "the-resilient": [
+    "the-resilient-01",
+    "the-resilient-02",
+    "the-resilient-03",
+    "the-resilient-04",
+    "the-resilient-05",
+    "the-resilient-06",
+  ],
   "the-weaver": [
     "the-weaver-01",
     "the-weaver-02",

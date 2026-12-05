@@ -30,33 +30,46 @@ export const chatCopy: Record<ChatLocale, ChatCopy> = {
 
 const traditionalChinese =
   /[這個們與為後臺體驗點價買賣開關聯繫訊號選擇圖樣臺灣還說請謝謝時會發現錢歡迎您嗎]/;
+// Diacritics only Vietnamese uses (ă â đ ê ô ơ ư and the ạ…ỹ block); à/á/é… are shared with French/Spanish.
+const vietnameseLetters = /[ăâđêôơưẠ-ỹ]/i;
+// Matched against fold()ed text, so unaccented Vietnamese typing is recognised too.
 const vietnameseWords =
-  /\b(tui|gia|bao nhieu|san pham|mau nao|giao hang|phi van chuyen|thanh toan|doi tra|bao quan|cong dong|chat lieu|tu van|khuyen mai|kich thuoc|don hang|quy gop)\b/;
+  /\b(tui|gia|bao nhieu|san pham|mau|giao hang|phi|van chuyen|thanh toan|doi tra|bao quan|cong dong|chat lieu|tu van|khuyen mai|kich thuoc|don hang|quy gop|xin chao|chao|cam on|toi|minh|ban|muon|mua|cho|nu|nam|co|khong|nao|gi|sao|duoc|giup|hoi|tim|xem|dat|chiec|cai|nay|kia|lam|bao lau|o dau|the nao|vay|nhe|oi|kem|nau|den|vuong|khan|huou|la co|hoa van|qua tang|tang|con hang|het hang)\b/g;
+const englishWords =
+  /\b(hello|hi|hey|what|whats|how|which|where|when|who|why|is|are|do|does|can|could|would|will|i|im|you|your|my|it|this|that|and|or|of|to|on|with|price|prices|bag|bags|buy|want|need|looking|shipping|delivery|fee|fees|payment|pay|return|returns|thanks|thank|please|recommend|for|women|men|show|much|cost|order|available|stock|size|material|materials|help|yes|cream|brown|square|scarf|deer|palm|colourful|colorful|community|gift|wallet|cardholder|care)\b/g;
 const otherLatinLanguageWords =
-  /\b(hola|gracias|quiero|precio|cuanto|bonjour|merci|bonjour|comment|producto|livraison|combien|danke|bitte|preis|produkt|ciao|grazie|prezzo|prodotto|ol[aá]|obrigado|preço)\b/i;
+  /\b(hola|gracias|quiero|precio|cuanto|bonjour|merci|comment|producto|livraison|combien|danke|bitte|preis|produkt|ciao|grazie|prezzo|prodotto|ol[aá]|obrigado|preço)\b/i;
+const productNames = new RegExp(
+  products.map((product) => product.name.en).join("|"),
+  "gi",
+);
 
 export function detectChatLanguage(
   input: string,
-  fallback: Lang,
+  fallback: ChatLocale,
 ): ChatLocale | "unsupported" {
-  if (/[\uac00-\ud7af]/.test(input)) return "ko";
-  if (/[\u3040-\u30ff]/.test(input)) return "ja";
-  if (/[\u3400-\u9fff]/.test(input)) {
+  if (/[가-힯]/.test(input)) return "ko";
+  if (/[぀-ヿ]/.test(input)) return "ja";
+  if (/[㐀-鿿]/.test(input)) {
     return traditionalChinese.test(input) ? "zh-TW" : "zh-CN";
   }
 
-  const lower = input.toLowerCase();
-  if (/[ăâđêôơư]/i.test(input) || vietnameseWords.test(fold(input)))
-    return "vi";
+  // Product names are English on every locale, so they say nothing about the language.
+  const text = input.replace(productNames, " ");
+  if (vietnameseLetters.test(text)) return "vi";
+  const folded = fold(text);
+  const vi = folded.match(vietnameseWords)?.length ?? 0;
+  const en = folded.match(englishWords)?.length ?? 0;
+  if (vi > en) return "vi";
   if (
-    otherLatinLanguageWords.test(lower) ||
-    /[àáäçèéëìíïñòóöùúüÿœæß]/i.test(input)
+    otherLatinLanguageWords.test(text) ||
+    (!vi && /[àáäçèéëìíïñòóöùúüÿœæß]/i.test(text))
   ) {
     return "unsupported";
   }
-  if (/[a-z]/i.test(input)) return "en";
-  if (/[\u0600-\u06ff\u0400-\u04ff\u0900-\u097f]/.test(input))
-    return "unsupported";
+  if (en > vi) return "en";
+  if (/[؀-ۿЀ-ӿऀ-ॿ]/.test(text)) return "unsupported";
+  // No clear signal (a product name, a number, "ok"): keep the conversation's language.
   return fallback;
 }
 
@@ -641,7 +654,13 @@ const topic = {
 };
 
 function hasTopic(text: string, key: keyof typeof topic): boolean {
-  return topic[key].some((term) => text.includes(fold(term)));
+  return topic[key].some((term) => {
+    const folded = fold(term);
+    // Latin terms must start a word ("si" must not match "resilient") but may take endings ("materials"); CJK has no word breaks.
+    return /^[a-z0-9 ]+$/.test(folded)
+      ? new RegExp(`\\b${folded}`).test(text)
+      : text.includes(folded);
+  });
 }
 
 function isPromptOverride(text: string): boolean {
@@ -655,13 +674,14 @@ function humanCopy(copy: ChatCopy): string {
 }
 
 export async function answerChat(
-  fallbackLang: Lang,
+  fallbackLang: ChatLocale,
   input: string,
   stage: ChatStage = "idle",
   audience?: ChatAudience,
 ): Promise<ChatReply> {
   const locale = detectChatLanguage(input, fallbackLang);
-  const safeLocale: ChatLocale = locale === "unsupported" ? "en" : locale;
+  const safeLocale: ChatLocale =
+    locale === "unsupported" ? fallbackLang : locale;
   const copy = chatCopy[safeLocale];
   const text = fold(input);
 
