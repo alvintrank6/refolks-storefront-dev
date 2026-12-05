@@ -739,9 +739,7 @@ export async function answerChat(
   }
 
   if (hasTopic(text, "price")) {
-    const pricedProducts = products.filter(
-      (item) => item.price !== null && item.category === "work-shoulder-bag",
-    );
+    const pricedProducts = products.filter((item) => item.price !== null);
     const priceLines = pricedProducts.map(
       (item) =>
         `${item.name.en}: ${formatPrice(item.price as number, safeLocale)}`,

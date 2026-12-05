@@ -50,7 +50,33 @@ const productImageFiles = {
 
 export type ProductImageId = keyof typeof productImageFiles;
 
-export const productImages = (id: ProductImageId) =>
-  productImageFiles[id].map(
+const productSupplementalImageFiles: Partial<
+  Record<ProductImageId, readonly string[]>
+> = {
+  "the-herald": ["/images/refolks/herald-interior-final.webp"],
+  "the-curator": [
+    "/images/refolks/curator-top-final.webp",
+    "/images/refolks/curator-inside-final.webp",
+    "/images/refolks/curator-back-final.webp",
+    "/images/refolks/curator-bottom-final.webp",
+  ],
+  "the-vanguard": [
+    "/images/refolks/vanguard-angle-final.webp",
+    "/images/refolks/vanguard-inside-final.webp",
+    "/images/refolks/vanguard-bottom-final.webp",
+    "/images/refolks/vanguard-back-final.webp",
+    "/images/refolks/vanguard-men-front-final.webp",
+  ],
+  "the-navigator": [
+    "/images/refolks/navigator-left-final.webp",
+    "/images/refolks/navigator-bottom-final.webp",
+    "/images/refolks/navigator-inside-final.webp",
+  ],
+};
+
+export const productImages = (id: ProductImageId) => [
+  ...productImageFiles[id].map(
     (name) => `/images/refolks/products-2026-11/${name}.webp`,
-  );
+  ),
+  ...(productSupplementalImageFiles[id] ?? []),
+];

@@ -350,7 +350,7 @@ const ui = {
 function routeFromPath(path: string): Route {
   const parts = path.split("/").filter(Boolean).slice(1);
   const first = parts[0] || "";
-  if (!first) return { page: "home" };
+  if (!first) return { page: "shop", id: "collection" };
   if (["shop", "cua-hang", "women", "men", "gifts"].includes(first)) return { page: "shop" };
   if (first === "accessories") return { page: "shop", id: "accessories" };
   if (first === "collections") return parts[1] === "heritage-in-motion" ? { page: "shop", id: "collection" } : { page: "not-found" };
@@ -746,16 +746,16 @@ export function RefolksExperience({
     sort,
   ]);
   const navItems = [
-    { key: "about", label: c.nav[0], href: "https://refolks.space/" },
+    { key: "collections", label: c.nav[3], href: `${base(lang)}/collections/heritage-in-motion` },
     { key: "women", label: c.nav[1], href: `${base(lang)}/shop?gender=women` },
     { key: "men", label: c.nav[2], href: `${base(lang)}/shop?gender=men` },
-    { key: "collections", label: c.nav[3], href: `${base(lang)}/collections/heritage-in-motion` },
+    { key: "community", label: c.nav[5], href: `${base(lang)}/community` },
+    { key: "about", label: c.nav[0], href: "https://refolks.space/" },
     {
       key: "gifts",
       label: c.nav[4],
       href: `${base(lang)}/accessories`,
     },
-    { key: "community", label: c.nav[5], href: `${base(lang)}/community` },
   ];
   const mega = (key: string) => {
     if (key === "community")
@@ -1319,7 +1319,7 @@ export function RefolksExperience({
           {route.id === "collection" && (
             <figure className="rf-collection-visual">
               <img
-                src={img("heritage-collection")}
+                src="/images/refolks/collection-display-warm-sun.png"
                 alt={lang === "vi" ? "Bốn mẫu túi Refolks trong bộ sưu tập Heritage in Motion" : translate("Four Refolks bags from the Heritage in Motion collection", lang)}
               />
             </figure>

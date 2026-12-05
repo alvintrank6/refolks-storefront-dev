@@ -9,19 +9,27 @@ import {
 describe("Refolks shopping assistant", () => {
   it("answers with the current catalogue prices and links", async () => {
     const reply = await answerChat("en", "What are the product prices?");
-    expect(reply.text).toContain("The Herald: 1,590,000 VND");
-    expect(reply.text).toContain("The Curator: 1,590,000 VND");
-    expect(reply.text).toContain("The Vanguard: 1,890,000 VND");
-    expect(reply.text).toContain("The Navigator: 1,590,000 VND");
+    expect(reply.text).toContain("The Herald: 3,290,000 VND");
+    expect(reply.text).toContain("The Curator: 3,490,000 VND");
+    expect(reply.text).toContain("The Vanguard: 3,590,000 VND");
+    expect(reply.text).toContain("The Navigator: 3,390,000 VND");
+    expect(reply.text).toContain("The Weaver: 3,090,000 VND");
+    expect(reply.text).toContain("The Sower: 2,890,000 VND");
+    expect(reply.text).toContain("The Trailblazer: 1,090,000 VND");
+    expect(reply.text).toContain("The Guardian: 1,290,000 VND");
+    expect(reply.text).toContain("The Pathfinder: 890,000 VND");
+    expect(reply.text).toContain("The Envoy: 790,000 VND");
+    expect(reply.text).toContain("The Storyteller");
     expect(reply.text).toContain("Coming soon");
     expect(reply.actions[0]?.href).toBe("/shop");
   });
 
-  it("does not invent a price or release date for a Coming soon product", async () => {
-    const reply = await answerChat("vi", "The Weaver giá bao nhiêu?");
-    expect(reply.text).toContain("The Weaver");
-    expect(reply.text).toContain("chưa có giá");
-    expect(reply.text).toContain("chưa thể đặt mua");
+  it("does not invent a separate price for the gift keychain", async () => {
+    const reply = await answerChat("vi", "The Storyteller giá bao nhiêu?");
+    expect(reply.text).toContain("The Storyteller");
+    expect(reply.text).toContain("móc khóa tặng kèm");
+    expect(reply.text).toContain("không có giá riêng");
+    expect(reply.text).toContain("không thể đặt mua riêng");
     expect(reply.text).not.toMatch(/\d[,.]?\d{3,}/);
     expect(reply.actions).toContainEqual({
       label: "Đăng ký nhận tin",
