@@ -23,8 +23,15 @@ import {
   RefreshCw,
   Laptop,
 } from "lucide-react";
-import { StylingGuide, CareGuide } from "./RoundTwoSections";
-import { answerChat, chatCopy, type ChatStage } from "../services/chatService";
+import { MemberBenefits, StylingGuide, CareGuide } from "./RoundTwoSections";
+import {
+  answerChat,
+  chatCopy,
+  redactSensitiveChatData,
+  type ChatAudience,
+  type ChatLocale,
+  type ChatStage,
+} from "../services/chatService";
 import { AdminPanel, statusLabel } from "./AdminPanel";
 import type { Role } from "../lib/auth/roles";
 import {
@@ -46,17 +53,22 @@ type CartItem = { id: string; qty: number; color: string; personal: boolean; var
 type Account = { name: string; email: string; role: Role };
 type Order = { number: string; createdAt: string; status: string; total: number; items: unknown[] };
 type Route = { page: string; id?: string };
-type ChatMessage = {role:"user"|"bot"; text:string; href?:string};
+type ChatMessage = {role:"user"|"bot"; text:string; actions?:{label:string;href:string}[]};
+const isSafeChatHref = (href: string) =>
+  href === "/shop" ||
+  href === "/checkout" ||
+  href === "/huong-dan-bao-quan" ||
+  href === "/#contact" ||
+  /^\/products\/[a-z0-9-]+$/.test(href);
 const base = (lang: Lang) => `/${lang}`;
 const persistLocale = (lang: Lang) => {
   document.documentElement.setAttribute("lang", lang);
   document.cookie = `refolks-lang=${lang};path=/;max-age=31536000;SameSite=Lax`;
 };
-const currency = (n: number) => `${new Intl.NumberFormat("vi-VN").format(n)}₫`;
+const currency = (n: number | null) =>
+  n === null ? "Coming soon" : `${new Intl.NumberFormat("vi-VN").format(n)}₫`;
 const productPhotoAlt = (p: Product, lang: Lang) => {
-  if (p.id === "thai-motif-scarf") return lang === "vi" ? "Khăn họa tiết dệt thắt trên quai túi The Vanguard" : translate("A patterned scarf tied to the handle of The Vanguard bag", lang);
-  if (p.id === "small-pouch") return lang === "vi" ? "Túi nhỏ có khóa kéo treo bên túi The Vanguard" : translate("A small zipped pouch hanging from The Vanguard bag", lang);
-  if (p.id === "elephant-keychain") return lang === "vi" ? "Ảnh tham khảo: móc khóa rồng gắn trên túi" : translate("Reference photo: dragon keychain on a bag", lang);
+  if (p.id === "the-storyteller") return lang === "vi" ? "Charm rồng và charm hoa cọ bạc của The Storyteller" : "The Storyteller dragon and silver palm-flower charms";
   return p.name[lang];
 };
 const readStorage = <T,>(key: string, fallback: T): T => {
@@ -100,7 +112,7 @@ const ui = {
     highLow: "Giá cao đến thấp",
     newest: "Mới nhất",
     recommended: "Nổi bật",
-    priceSoon: "Giá demo",
+    priceSoon: "Coming soon",
     details: "Xem chi tiết",
     add: "Thêm vào giỏ",
     quantity: "Số lượng",
@@ -126,6 +138,9 @@ const ui = {
     newsletter: "Nhận tin tức và ưu đãi",
     orders: "Đơn hàng",
     profile: "Hồ sơ",
+    vouchers: "Kho voucher cho bạn",
+    copied: "Đã sao chép mã",
+    copyFailed: "Không sao chép được mã. Vui lòng thử lại.",
     phone: "Số điện thoại",
     address: "Địa chỉ",
     note: "Ghi chú",
@@ -230,7 +245,7 @@ const ui = {
     highLow: "Price: high to low",
     newest: "Newest",
     recommended: "Featured",
-    priceSoon: "Demo price",
+    priceSoon: "Coming soon",
     details: "View details",
     add: "Add to bag",
     quantity: "Quantity",
@@ -256,6 +271,9 @@ const ui = {
     newsletter: "Receive news and offers",
     orders: "Orders",
     profile: "Profile",
+    vouchers: "Your vouchers",
+    copied: "Code copied",
+    copyFailed: "Couldn't copy the code. Please try again.",
     phone: "Phone",
     address: "Address",
     note: "Notes",
@@ -333,7 +351,7 @@ const ui = {
 function routeFromPath(path: string): Route {
   const parts = path.split("/").filter(Boolean).slice(1);
   const first = parts[0] || "";
-  if (!first) return { page: "home" };
+  if (!first) return { page: "shop", id: "collection" };
   if (["shop", "cua-hang", "women", "men", "gifts"].includes(first)) return { page: "shop" };
   if (first === "accessories") return { page: "shop", id: "accessories" };
   if (first === "collections") return parts[1] === "heritage-in-motion" ? { page: "shop", id: "collection" } : { page: "not-found" };
@@ -383,7 +401,10 @@ export function RefolksExperience({
   const [chatInput, setChatInput] = useState("");
   const [chatTyping, setChatTyping] = useState(false);
   const [chatStage, setChatStage] = useState<ChatStage>("idle");
-  const [chatGender, setChatGender] = useState<"women"|"men"|undefined>();
+  const [chatAudience, setChatAudience] = useState<ChatAudience>();
+  // Language the visitor is chatting in; ambiguous messages (a product name, "ok") keep it.
+  const [chatLocale, setChatLocale] = useState<ChatLocale>(lang);
+  const [chatHistoryLang, setChatHistoryLang] = useState<Lang | null>(null);
   const chatEndRef = useRef<HTMLDivElement>(null);
   const [modal, setModal] = useState<"zoom" | "care" | null>(null);
   const [zoomImage, setZoomImage] = useState("");
@@ -429,9 +450,7 @@ export function RefolksExperience({
   );
   const shippingFee = shippingRegion === "hanoi" ? 30000 : 40000;
   const product = products.find((p) => p.id === route.id) || products[0];
-  const galleryImages = product.id === "the-vanguard" && variant === "men-cardholder"
-    ? [product.images[5], ...product.images.slice(1, 5), product.images[0]]
-    : product.images;
+  const galleryImages = product.images;
   // Journal entries only use currently confirmed brand information.
   const journalItems = [
     {
@@ -504,14 +523,28 @@ export function RefolksExperience({
   }, [cart, didHydrate]);
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      try { setChatMessages(JSON.parse(sessionStorage.getItem(`refolks-chat-${lang}`)||"[]")); } catch { setChatMessages([]); }
+      sessionStorage.removeItem(`refolks-chat-${lang}`);
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(`refolks-chat-v2-${lang}`) || "[]") as ChatMessage[];
+        setChatMessages(saved.map((message) => ({
+          ...message,
+          text: message.role === "user" ? redactSensitiveChatData(message.text) : message.text,
+          actions: message.actions?.filter((item) => isSafeChatHref(item.href)),
+        })));
+      } catch { setChatMessages([]); }
+      setChatHistoryLang(lang);
     });
     return () => cancelAnimationFrame(frame);
   }, [lang]);
-  useEffect(() => { if (didHydrate) sessionStorage.setItem(`refolks-chat-${lang}`,JSON.stringify(chatMessages)); },[chatMessages,lang,didHydrate]);
+  useEffect(() => {
+    if (didHydrate && chatHistoryLang === lang) {
+      sessionStorage.setItem(`refolks-chat-v2-${lang}`, JSON.stringify(chatMessages));
+    }
+  }, [chatMessages, lang, didHydrate, chatHistoryLang]);
   useEffect(() => { if(chatOpen) chatEndRef.current?.scrollIntoView({behavior:"smooth",block:"end"}); },[chatMessages,chatOpen,chatTyping]);
   useEffect(() => {
-    if (route.page !== "account" || !account) return;
+    if (route.page !== "account" && route.page !== "community") return;
+    if (!account) return;
     fetch("/api/account/orders")
       .then((res) => (res.ok ? (res.json() as Promise<{ orders: Order[] }>) : { orders: [] }))
       .then((data: { orders: Order[] }) => setOrders(data.orders), () => setOrders([]));
@@ -592,6 +625,10 @@ export function RefolksExperience({
   };
   const navigate = (path: string) => {
     const next = new URL(path, location.origin);
+    if (next.origin !== location.origin) {
+      window.location.assign(next.href);
+      return;
+    }
     const nextRoute = routeFromPath(next.pathname);
     history.replaceState({ ...(history.state || {}), scrollY: window.scrollY }, "", location.href);
     history.pushState({}, "", next.pathname + next.search + next.hash);
@@ -619,12 +656,21 @@ export function RefolksExperience({
   const showProduct = (p: Product) =>
     navigate(`${base(lang)}/products/${p.id}`);
   const showShop = (query = "") => navigate(`${base(lang)}/shop${query}`);
-  const sendChat = async (value:string) => {
-    const text=value.trim(); if(!text||chatTyping)return;
-    setChatMessages((current)=>[...current,{role:"user",text}]);setChatInput("");setChatTyping(true);
-    const reply=await answerChat(lang,text,chatStage,chatGender);
-    setChatMessages((current)=>[...current,{role:"bot",text:reply.text,href:reply.href}]);
-    setChatStage(reply.stage);if(reply.gender)setChatGender(reply.gender);setChatTyping(false);
+  const sendChat = async (value: string) => {
+    const text = value.trim();
+    if (!text || chatTyping) return;
+    setChatMessages((current) => [...current, { role: "user", text: redactSensitiveChatData(text) }]);
+    setChatInput("");
+    setChatTyping(true);
+    try {
+      const response = await answerChat(chatLocale, text, chatStage, chatAudience);
+      setChatMessages((current) => [...current, { role: "bot", text: response.text, actions: response.actions }]);
+      setChatStage(response.stage);
+      setChatAudience(response.audience);
+      setChatLocale(response.locale);
+    } finally {
+      setChatTyping(false);
+    }
   };
   const addToBag = (p: Product, count = 1) => {
     // Shop-grid quick add has no picker, so fall back to the product's own first colour/variant.
@@ -665,8 +711,8 @@ export function RefolksExperience({
       const category = query.get("category");
       const searchTerm = query.get("q");
       return (
-        (route.id === "accessories" ? p.category === "accessory" : route.id === "collection" ? p.category === "work-shoulder-bag" : p.id !== "cardholder") &&
-        (!gender || (p.category === "work-shoulder-bag" && (p.gender as readonly string[]).includes(gender))) &&
+        (route.id === "accessories" ? p.category === "accessory" : route.id === "collection" ? p.category === "work-shoulder-bag" : p.category !== "accessory") &&
+        (!gender || (p.category !== "accessory" && (p.gender as readonly string[]).includes(gender))) &&
         (!collection || p.collection === collection) &&
         (!category || p.category === category) &&
         (!searchTerm ||
@@ -704,31 +750,18 @@ export function RefolksExperience({
     sort,
   ]);
   const navItems = [
-    { key: "about", label: c.nav[0], href: `${base(lang)}/about` },
+    { key: "collections", label: c.nav[3], href: `${base(lang)}/collections/heritage-in-motion` },
     { key: "women", label: c.nav[1], href: `${base(lang)}/shop?gender=women` },
     { key: "men", label: c.nav[2], href: `${base(lang)}/shop?gender=men` },
-    { key: "collections", label: c.nav[3], href: `${base(lang)}/collections/heritage-in-motion` },
+    { key: "community", label: c.nav[5], href: `${base(lang)}/community` },
+    { key: "about", label: c.nav[0], href: "https://refolks.space/" },
     {
       key: "gifts",
       label: c.nav[4],
       href: `${base(lang)}/accessories`,
     },
-    { key: "community", label: c.nav[5], href: `${base(lang)}/community` },
   ];
   const mega = (key: string) => {
-    if (key === "about")
-      return [
-        [
-          u.about,
-          [
-            [lang === "vi" ? "Câu chuyện thương hiệu" : translate("Our story", lang), `${base(lang)}/about#story`],
-            [lang === "vi" ? "Chi tiết thiết kế" : translate("Design details", lang), `${base(lang)}/about#sustainability`],
-            [lang === "vi" ? "Bền vững" : translate("Sustainability", lang), `${base(lang)}/about#sustainability`],
-            [u.news, `${base(lang)}/news`],
-            [u.contact, `${base(lang)}/contact`],
-          ],
-        ],
-      ];
     if (key === "community")
       return [[u.account, [[u.community, `${base(lang)}/community`]]]];
     if (key === "collections")
@@ -750,10 +783,9 @@ export function RefolksExperience({
               lang === "vi" ? "Tất cả phụ kiện" : translate("All accessories", lang),
               `${base(lang)}/accessories`,
             ],
-            [products.find((p) => p.id === "cardholder")!.name[lang], `${base(lang)}/products/cardholder`],
-            [lang === "vi" ? "Móc khóa Voi" : translate("Elephant Keychain", lang), `${base(lang)}/products/elephant-keychain`],
-            [products.find((p) => p.id === "thai-motif-scarf")!.name[lang], `${base(lang)}/products/thai-motif-scarf`],
-            [products.find((p) => p.id === "small-pouch")!.name[lang], `${base(lang)}/products/small-pouch`],
+            ...products
+              .filter((p) => p.category === "accessory")
+              .map((p) => [p.name[lang], `${base(lang)}/products/${p.id}`]),
           ],
         ],
       ];
@@ -805,7 +837,7 @@ export function RefolksExperience({
           <img className="rf-card-main" src={p.images[0]} alt={productPhotoAlt(p, lang)} loading="lazy" />
           <img className="rf-card-hover" src={p.lifestyle} alt="" loading="lazy" />
         </> : <span className="rf-image-pending">{u.comingSoon}</span>}
-        {p.images.length > 0 && <span className="rf-card-badge">{p.id === "elephant-keychain" ? (lang === "vi" ? "Ảnh tham khảo" : translate("Reference photo", lang)) : u.new}</span>}
+        {p.images.length > 0 && <span className="rf-card-badge">{u.new}</span>}
       </button>
       <div className="rf-card-meta">
         <button className="rf-card-name" onClick={() => showProduct(p)}>
@@ -846,6 +878,16 @@ export function RefolksExperience({
       />
     </label>
   );
+  const copyVoucher = (code: string) => {
+    if (!navigator.clipboard) {
+      setToast(u.copyFailed);
+      return;
+    }
+    void navigator.clipboard.writeText(code).then(
+      () => setToast(u.copied),
+      () => setToast(u.copyFailed),
+    );
+  };
   const closeOverlays = () => {
     setMobile(false);
     setFilterOpen(false);
@@ -873,18 +915,18 @@ export function RefolksExperience({
             {navItems.map((item) => (
               <button
                 key={item.key}
-                onMouseEnter={() => setMenu(item.key)}
-                onFocus={() => setMenu(item.key)}
+                onMouseEnter={() => setMenu(item.key === "about" ? null : item.key)}
+                onFocus={() => setMenu(item.key === "about" ? null : item.key)}
                 onClick={() => navigate(item.href)}
               >
                 {item.label}
-                <ChevronDown size={12} />
+                {item.key !== "about" && <ChevronDown size={12} />}
               </button>
             ))}
           </nav>
           <button
             className="rf-logo"
-            onClick={() => navigate(base(lang))}
+            onClick={() => navigate("https://refolks.space/")}
             aria-label="Refolks home"
           >
             <img src="/images/refolks/logo-red-motif.png" alt="Refolks" />
@@ -918,7 +960,7 @@ export function RefolksExperience({
             </button>
           </div>
         </div>
-        {menu && (
+        {menu && menu !== "about" && (
           <div className="rf-mega" onMouseEnter={() => setMenu(menu)}>
             <div className="rf-mega-cols">
               {mega(menu).map(([heading, links]) => (
@@ -1018,17 +1060,17 @@ export function RefolksExperience({
               {[
                 [
                   lang === "vi" ? "Túi nữ" : translate("Women's bags", lang),
-                  "the-herald",
+                  "products-2026-11/the-herald-01",
                   "?gender=women",
                 ],
                 [
                   lang === "vi" ? "Túi nam" : translate("Men's bags", lang),
-                  "tote-01-front",
+                  "products-2026-11/the-curator-01",
                   "?gender=men",
                 ],
                 [
                   lang === "vi" ? "Phụ kiện & Quà tặng" : translate("Accessories & gifts", lang),
-                  "thai-motif-scarf",
+                  "products-2026-11/the-storyteller-01",
                   "?category=accessory",
                 ],
               ].map(([label, image, query], i) => (
@@ -1048,8 +1090,8 @@ export function RefolksExperience({
                         lang === "vi" ? "Túi công sở đeo vai" : translate("Work shoulder bag", lang),
                         lang === "vi" ? "Túi công sở đeo vai" : translate("Work shoulder bag", lang),
                         lang === "vi"
-                          ? "Khăn họa tiết · Túi nhỏ"
-                          : translate("Silk scarf · Small pouch", lang),
+                          ? "Ví · Ví thẻ · Charm"
+                          : "Wallets · Cardholders · Charms",
                       ][i]
                     }
                   </small>
@@ -1075,7 +1117,7 @@ export function RefolksExperience({
           </section>
           <section className="rf-section rf-products-home">
             <div className="rf-section-head"><div><span className="rf-eyebrow">03 / {u.explore}</span><h2>{c.nav[4]}</h2></div><button className="rf-text-link" onClick={() => navigate(`${base(lang)}/accessories`)}>{u.viewAll}<ArrowRight size={17}/></button></div>
-            <div className="rf-product-grid">{products.filter((p) => p.id === "thai-motif-scarf" || p.id === "small-pouch").map(productCard)}</div>
+            <div className="rf-product-grid">{products.filter((p) => p.category === "accessory").slice(0, 2).map(productCard)}</div>
           </section>
           <section className="rf-story">
             <div className="rf-story-copy">
@@ -1086,7 +1128,7 @@ export function RefolksExperience({
               ))}
               <button
                 className="rf-text-link"
-                onClick={() => navigate(`${base(lang)}/about`)}
+                onClick={() => navigate("https://refolks.space/")}
               >
                 {u.discover}
                 <ArrowRight size={18} />
@@ -1281,7 +1323,7 @@ export function RefolksExperience({
           {route.id === "collection" && (
             <figure className="rf-collection-visual">
               <img
-                src={img("heritage-collection")}
+                src="/images/refolks/collection-display-warm-sun.png"
                 alt={lang === "vi" ? "Bốn mẫu túi Refolks trong bộ sưu tập Heritage in Motion" : translate("Four Refolks bags from the Heritage in Motion collection", lang)}
               />
             </figure>
@@ -1323,7 +1365,7 @@ export function RefolksExperience({
       )}
 
       {route.page === "product" && (
-        <main className={`rf-page rf-pdp rf-${product.id}${product.id === "elephant-keychain" ? " rf-keychain-pdp" : ""}`}>
+        <main className={`rf-page rf-pdp rf-${product.id}`}>
           <div className="rf-breadcrumb">
             <button onClick={() => navigate(base(lang))}>{u.home}</button> /{" "}
             <button onClick={() => showShop()}>{u.shop}</button> /{" "}
@@ -1487,10 +1529,18 @@ export function RefolksExperience({
       {route.page === "community" && (
         <main className="rf-page rf-community">
           <div className="rf-community-hero">
-            <span className="rf-eyebrow">REFOLKS / COMMUNITY</span>
-            <h1>{c.communityTitle}</h1>
-            <p>{c.communitySub}</p>
+            <span className="rf-eyebrow">01 / COMMUNITY</span>
+            <h1>{u.account} &amp; {u.vouchers}</h1>
           </div>
+          <section id="account" className="rf-section rf-community-account">
+            <MemberBenefits
+              lang={lang}
+              account={account}
+              orders={orders}
+              onSignIn={() => setAccountOpen(true)}
+              onCopy={copyVoucher}
+            />
+          </section>
           <section id="donation" className="rf-section rf-donation">
             <div className="rf-section-head">
               <div>
@@ -1519,7 +1569,15 @@ export function RefolksExperience({
           <h1>{u.account}</h1>
           {!account && <p>{u.signInFirst}</p>}
           {!account && <button className="rf-button" onClick={() => setAccountOpen(true)}>{u.signIn}<ArrowRight size={17}/></button>}
-          {account && <section>
+          {account && <>
+            <MemberBenefits
+              lang={lang}
+              account={account}
+              orders={orders}
+              onSignIn={() => setAccountOpen(true)}
+              onCopy={copyVoucher}
+            />
+            <section>
             <h2>{u.orders}</h2>
             {orders.length ? (
               orders.map((order) => (
@@ -1536,7 +1594,8 @@ export function RefolksExperience({
             ) : (
               <p>{u.comingSoon}</p>
             )}
-          </section>}
+            </section>
+          </>}
         </main>
       )}
 
@@ -1683,7 +1742,9 @@ export function RefolksExperience({
       <footer id="contact" className="rf-footer">
         <div className="rf-footer-top">
           <div>
-            <img src="/images/refolks/logo-light.png" alt="Refolks" />
+            <a href="https://refolks.space/" aria-label="Refolks">
+              <img src="/images/refolks/logo-light.png" alt="Refolks" />
+            </a>
             <p>{u.footerThanks}</p>
             <div className="rf-social">
               <Camera size={18} />
@@ -1703,7 +1764,7 @@ export function RefolksExperience({
           </div>
           <div>
             <h3>{u.information}</h3>
-            <button onClick={() => navigate(`${base(lang)}/about`)}>
+            <button onClick={() => navigate("https://refolks.space/")}>
               {u.aboutUs}
             </button>
             <button onClick={() => navigate(`${base(lang)}/huong-dan-phoi-do`)}>{u.lookbook}</button>
@@ -1773,9 +1834,67 @@ export function RefolksExperience({
               <X size={18} />
             </button>
           </div>
-          <div className="rf-chat-messages"><p className="rf-chat-bot">{lang === "vi" ? chatCopy.vi.greeting : lang === "en" ? chatCopy.en.greeting : translate(chatCopy.en.greeting, lang)}</p>{chatMessages.map((message,index)=><div key={index} className={message.role==="bot"?"rf-chat-bot":"rf-chat-user"}><p>{message.text}</p>{message.href&&<button onClick={()=>navigate(`${base(lang)}${message.href}`)}>{lang==="vi"?"Xem chi tiết":translate("Explore", lang)}<ArrowRight size={14}/></button>}</div>)}{chatTyping&&<small>{lang==="vi"?"Đang gõ…":translate("Typing…", lang)}</small>}<div ref={chatEndRef}/></div>
-          <div className="rf-chat-quick">{(lang === "vi" ? chatCopy.vi.quick : lang === "en" ? chatCopy.en.quick : localize(chatCopy.en.quick, lang)).map((idea)=><button key={idea} onClick={()=>sendChat(idea)}>{idea}</button>)}</div>
-          <form className="rf-chat-form" onSubmit={(e)=>{e.preventDefault();sendChat(chatInput)}}><input value={chatInput} onChange={(e)=>setChatInput(e.target.value)} placeholder={lang==="vi"?"Viết câu hỏi…":translate("Ask a question…", lang)} aria-label={lang==="vi"?"Câu hỏi":translate("Question", lang)}/><button type="submit" disabled={chatTyping} aria-label={u.submit}><ArrowRight size={18}/></button></form>
+          <div
+            className="rf-chat-messages"
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions text"
+            aria-label={u.chat}
+          >
+            <p className="rf-chat-bot">{chatCopy[lang].greeting}</p>
+            {chatMessages.map((message, index) => (
+              <div
+                key={index}
+                className={message.role === "bot" ? "rf-chat-bot" : "rf-chat-user"}
+              >
+                <p>
+                  {message.text.split("\n").map((line, lineIndex) => (
+                    <span key={lineIndex}>
+                      {lineIndex > 0 && <br />}
+                      {line}
+                    </span>
+                  ))}
+                </p>
+                {message.actions
+                  ?.filter((item) => isSafeChatHref(item.href))
+                  .map((item, actionIndex) => (
+                    <button
+                      key={`${item.href}-${actionIndex}`}
+                      onClick={() => navigate(`${base(lang)}${item.href}`)}
+                    >
+                      {item.label}
+                      <ArrowRight size={14} />
+                    </button>
+                  ))}
+              </div>
+            ))}
+            {chatTyping && <small>{chatCopy[lang].typing}</small>}
+            <div ref={chatEndRef} />
+          </div>
+          <div className="rf-chat-quick">
+            {chatCopy[lang].quick.map((idea) => (
+              <button key={idea} onClick={() => sendChat(idea)}>
+                {idea}
+              </button>
+            ))}
+          </div>
+          <form
+            className="rf-chat-form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              sendChat(chatInput);
+            }}
+          >
+            <input
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              placeholder={chatCopy[lang].inputPlaceholder}
+              aria-label={chatCopy[lang].inputPlaceholder}
+            />
+            <button type="submit" disabled={chatTyping} aria-label={u.submit}>
+              <ArrowRight size={18} />
+            </button>
+          </form>
         </div>
       )}
       {searchOpen && (
@@ -1822,24 +1941,34 @@ export function RefolksExperience({
               </button>
             </div>
             <div className="rf-mobile-links">
-              {navItems.map((item) => (
-                <details key={item.key}>
-                  <summary>
+              {navItems.map((item) =>
+                item.key === "about" ? (
+                  <button
+                    key={item.key}
+                    className="rf-mobile-about"
+                    onClick={() => navigate(item.href)}
+                  >
                     {item.label}
-                    <ChevronDown size={17} />
-                  </summary>
-                  <button onClick={() => navigate(item.href)}>
-                    {u.viewAll}
                   </button>
-                  {mega(item.key).flatMap(([, links]) =>
-                    (links as string[][]).map(([label, href]) => (
-                      <button key={label} onClick={() => setAnchor(href)}>
-                        {label}
-                      </button>
-                    )),
-                  )}
-                </details>
-              ))}
+                ) : (
+                  <details key={item.key}>
+                    <summary>
+                      {item.label}
+                      <ChevronDown size={17} />
+                    </summary>
+                    <button onClick={() => navigate(item.href)}>
+                      {u.viewAll}
+                    </button>
+                    {mega(item.key).flatMap(([, links]) =>
+                      (links as string[][]).map(([label, href]) => (
+                        <button key={label} onClick={() => setAnchor(href)}>
+                          {label}
+                        </button>
+                      )),
+                    )}
+                  </details>
+                ),
+              )}
             </div>
             <div className="rf-lang" aria-label="Language">{locales.map((locale, index) => <span key={locale} className="rf-lang-option"><button className={lang === locale ? "active" : ""} onClick={() => switchLang(locale)} lang={locale}>{locale === "zh-CN" ? "中文" : locale.toUpperCase()}</button>{index < locales.length - 1 && <span>/</span>}</span>)}</div>
           </div>

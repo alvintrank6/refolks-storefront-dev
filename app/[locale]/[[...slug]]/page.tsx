@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { RefolksExperience } from "../../../src/components/RefolksExperience";
 import { copy, localize, locales, products, translate, type Lang } from "../../../src/refolks/data";
 import { absoluteUrl } from "../../../src/lib/seo";
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             : pageCopy.heroTitle);
   const description =
     product?.short[locale] ??
-    (section === "shop" || section === "cua-hang"
+    (["shop", "cua-hang", "collections"].includes(section)
       ? pageCopy.shopIntro
       : pageCopy.heroSub);
   const suffix = slug.length ? `/${slug.join("/")}` : "";
@@ -88,6 +88,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params, searchParams }: Props) {
   const { locale, slug = [] } = await params;
   if (!isLocale(locale)) notFound();
+  if (!slug.length) redirect(`/${locale}/collections/heritage-in-motion`);
   const known = new Set(["shop","cua-hang","women","men","collections","gifts","accessories","products","san-pham","community","cong-dong","donation-event","su-kien-quyen-gop","about","ve-chung-toi","craft","thu-cong","journal","news","tin-tuc","account","tai-khoan","orders","don-hang","cart","gio-hang","checkout","thanh-toan","huong-dan-phoi-do","styling-guide","huong-dan-bao-quan","care-guide","contact","lien-he","admin","quan-tri"]);
   if (slug[0] && !known.has(slug[0])) notFound();
   if (["products","san-pham"].includes(slug[0]) && !products.some((p)=>p.id===slug[1])) notFound();

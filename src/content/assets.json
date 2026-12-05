@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated": "2026-10-30",
-  "note": "Generated from refvlks_tat-ca-anh-san-pham-va-mau.zip. Do not edit by hand; edit assets_map and re-export.",
+  "generated": "2026-11-27",
+  "note": "Original brand assets plus 36 owner-supplied product photos from the November 27, 2026 feedback bundle.",
   "assets": [
     {
       "id": "HOME-01",
@@ -1313,6 +1313,1182 @@
           },
           "q": {
             "jpg": 88
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-HERALD-01",
+      "product": "the-herald",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "TỔNG HỢP 10 SP-20261127T022323Z-1-001.zip :: TỔNG HỢP 10 SP/LB1 TÚI TRONG SUỐT.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Herald, product photo 1.",
+        "vi": "The Herald, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1200,
+          "h": 1200,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-herald-01.webp"
+          },
+          "kb": {
+            "webp": 262
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-CURATOR-01",
+      "product": "the-curator",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "TỔNG HỢP 10 SP-20261127T022323Z-1-001.zip :: TỔNG HỢP 10 SP/LB2 TÚI TRONG SUỐT.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Curator, product photo 1.",
+        "vi": "The Curator, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1200,
+          "h": 1200,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-curator-01.webp"
+          },
+          "kb": {
+            "webp": 197
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-VANGUARD-01",
+      "product": "the-vanguard",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "TỔNG HỢP 10 SP-20261127T022323Z-1-001.zip :: TỔNG HỢP 10 SP/LB3 TÚI TRONG SUỐT.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Vanguard, product photo 1.",
+        "vi": "The Vanguard, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1200,
+          "h": 1200,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-vanguard-01.webp"
+          },
+          "kb": {
+            "webp": 301
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-NAVIGATOR-01",
+      "product": "the-navigator",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "TỔNG HỢP 10 SP-20261127T022323Z-1-001.zip :: TỔNG HỢP 10 SP/LB4 TÚI FINAL.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Navigator, product photo 1.",
+        "vi": "The Navigator, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1200,
+          "h": 1200,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-navigator-01.webp"
+          },
+          "kb": {
+            "webp": 134
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-RESILIENT-01",
+      "product": "the-resilient",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Mẫu túi mới từ túi cô Trang :: Túi xách da nâu họa tiết hình học_dao (1).png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Resilient, product photo 1.",
+        "vi": "The Resilient, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1447,
+          "h": 1087,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-resilient-01.webp"
+          },
+          "kb": {
+            "webp": 131
+          },
+          "q": {
+            "webp": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-RESILIENT-02",
+      "product": "the-resilient",
+      "role": "Product gallery 02",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Mẫu túi mới từ túi cô Trang :: 5bbb61bb-5c66-48fd-81e9-5cb15f562458.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Resilient, product photo 2.",
+        "vi": "The Resilient, ảnh sản phẩm góc 2."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-resilient-02.webp"
+          },
+          "kb": {
+            "webp": 145
+          },
+          "q": {
+            "webp": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-RESILIENT-03",
+      "product": "the-resilient",
+      "role": "Product gallery 03",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Mẫu túi mới từ túi cô Trang :: 790de497-aef8-4935-b08b-8d0412df28aa.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Resilient, product photo 3.",
+        "vi": "The Resilient, ảnh sản phẩm góc 3."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1086,
+          "h": 1448,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-resilient-03.webp"
+          },
+          "kb": {
+            "webp": 51
+          },
+          "q": {
+            "webp": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-RESILIENT-04",
+      "product": "the-resilient",
+      "role": "Product gallery 04",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Mẫu túi mới từ túi cô Trang :: CT3.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Resilient, product photo 4.",
+        "vi": "The Resilient, ảnh sản phẩm góc 4."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1086,
+          "h": 1448,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-resilient-04.webp"
+          },
+          "kb": {
+            "webp": 107
+          },
+          "q": {
+            "webp": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-RESILIENT-05",
+      "product": "the-resilient",
+      "role": "Product gallery 05",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Mẫu túi mới từ túi cô Trang :: ef088d1c-69a4-4d26-bfca-e585216311b3.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Resilient, product photo 5.",
+        "vi": "The Resilient, ảnh sản phẩm góc 5."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1086,
+          "h": 1448,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-resilient-05.webp"
+          },
+          "kb": {
+            "webp": 113
+          },
+          "q": {
+            "webp": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-RESILIENT-06",
+      "product": "the-resilient",
+      "role": "Product gallery 06",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Mẫu túi mới từ túi cô Trang :: ec43c5c8-35ce-42bb-8751-6f699a29d326.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Resilient, product photo 6.",
+        "vi": "The Resilient, ảnh sản phẩm góc 6."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-resilient-06.webp"
+          },
+          "kb": {
+            "webp": 63
+          },
+          "q": {
+            "webp": 82
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-WEAVER-01",
+      "product": "the-weaver",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Túi khăn Piêu-20261127T022238Z-1-001.zip :: Túi khăn Piêu/Ảnh ChatGPT 14_39_10 24 thg 11, 2026-1.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Weaver, product photo 1.",
+        "vi": "The Weaver, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-weaver-01.webp"
+          },
+          "kb": {
+            "webp": 189
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-WEAVER-02",
+      "product": "the-weaver",
+      "role": "Product gallery 02",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Túi khăn Piêu-20261127T022238Z-1-001.zip :: Túi khăn Piêu/Ảnh ChatGPT 14_39_12 24 thg 11, 2026-2.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Weaver, product photo 2.",
+        "vi": "The Weaver, ảnh sản phẩm góc 2."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-weaver-02.webp"
+          },
+          "kb": {
+            "webp": 179
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-WEAVER-03",
+      "product": "the-weaver",
+      "role": "Product gallery 03",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Túi khăn Piêu-20261127T022238Z-1-001.zip :: Túi khăn Piêu/Ảnh ChatGPT 14_39_15 24 thg 11, 2026-3.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Weaver, product photo 3.",
+        "vi": "The Weaver, ảnh sản phẩm góc 3."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-weaver-03.webp"
+          },
+          "kb": {
+            "webp": 178
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-WEAVER-04",
+      "product": "the-weaver",
+      "role": "Product gallery 04",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Túi khăn Piêu-20261127T022238Z-1-001.zip :: Túi khăn Piêu/Ảnh ChatGPT 14_39_16 24 thg 11, 2026-4.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Weaver, product photo 4.",
+        "vi": "The Weaver, ảnh sản phẩm góc 4."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-weaver-04.webp"
+          },
+          "kb": {
+            "webp": 302
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-WEAVER-05",
+      "product": "the-weaver",
+      "role": "Product gallery 05",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Túi khăn Piêu-20261127T022238Z-1-001.zip :: Túi khăn Piêu/Mặt đáy túi xách đen dệt текстured.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Weaver, product photo 5.",
+        "vi": "The Weaver, ảnh sản phẩm góc 5."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-weaver-05.webp"
+          },
+          "kb": {
+            "webp": 121
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-SOWER-01",
+      "product": "the-sower",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Túi lúa-20261127T022241Z-1-001.zip :: Túi lúa/Túi lúa thêu satin màu kem.jpg",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Sower, product photo 1.",
+        "vi": "The Sower, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1280,
+          "h": 1600,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-sower-01.webp"
+          },
+          "kb": {
+            "webp": 229
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-SOWER-02",
+      "product": "the-sower",
+      "role": "Product gallery 02",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Túi lúa-20261127T022241Z-1-001.zip :: Túi lúa/0218f5e9-8b0e-485f-9470-6a022704cf2b.jpg",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Sower, product photo 2.",
+        "vi": "The Sower, ảnh sản phẩm góc 2."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1600,
+          "h": 1463,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-sower-02.webp"
+          },
+          "kb": {
+            "webp": 161
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-SOWER-03",
+      "product": "the-sower",
+      "role": "Product gallery 03",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Túi lúa-20261127T022241Z-1-001.zip :: Túi lúa/1bf67401-8c20-42c9-bc3d-fd2cc1d0123a.jpg",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Sower, product photo 3.",
+        "vi": "The Sower, ảnh sản phẩm góc 3."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1463,
+          "h": 1600,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-sower-03.webp"
+          },
+          "kb": {
+            "webp": 152
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-SOWER-04",
+      "product": "the-sower",
+      "role": "Product gallery 04",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Túi lúa-20261127T022241Z-1-001.zip :: Túi lúa/Túi Refolks nội thất đơn giản.jpg",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Sower, product photo 4.",
+        "vi": "The Sower, ảnh sản phẩm góc 4."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1600,
+          "h": 1066,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-sower-04.webp"
+          },
+          "kb": {
+            "webp": 248
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-SOWER-05",
+      "product": "the-sower",
+      "role": "Product gallery 05",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Túi lúa-20261127T022241Z-1-001.zip :: Túi lúa/Túi dệt màu be nhìn từ đáy-3.jpg",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Sower, product photo 5.",
+        "vi": "The Sower, ảnh sản phẩm góc 5."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1600,
+          "h": 800,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-sower-05.webp"
+          },
+          "kb": {
+            "webp": 154
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-TRAILBLAZER-01",
+      "product": "the-trailblazer",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Ví ngang-20261127T022254Z-1-001.zip :: Ví ngang/Ảnh ChatGPT 13_21_59 24 thg 11, 2026-1.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Trailblazer, product photo 1.",
+        "vi": "The Trailblazer, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-trailblazer-01.webp"
+          },
+          "kb": {
+            "webp": 294
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-TRAILBLAZER-02",
+      "product": "the-trailblazer",
+      "role": "Product gallery 02",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Ví ngang-20261127T022254Z-1-001.zip :: Ví ngang/Ví da Refolks mở phẳng hoàn hảo.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Trailblazer, product photo 2.",
+        "vi": "The Trailblazer, ảnh sản phẩm góc 2."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-trailblazer-02.webp"
+          },
+          "kb": {
+            "webp": 386
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-TRAILBLAZER-03",
+      "product": "the-trailblazer",
+      "role": "Product gallery 03",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Ví ngang-20261127T022254Z-1-001.zip :: Ví ngang/Ảnh ChatGPT 13_22_02 24 thg 11, 2026-2.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Trailblazer, product photo 3.",
+        "vi": "The Trailblazer, ảnh sản phẩm góc 3."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-trailblazer-03.webp"
+          },
+          "kb": {
+            "webp": 270
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-TRAILBLAZER-04",
+      "product": "the-trailblazer",
+      "role": "Product gallery 04",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Ví ngang-20261127T022254Z-1-001.zip :: Ví ngang/Ảnh ChatGPT 13_22_04 24 thg 11, 2026-3.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Trailblazer, product photo 4.",
+        "vi": "The Trailblazer, ảnh sản phẩm góc 4."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-trailblazer-04.webp"
+          },
+          "kb": {
+            "webp": 259
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-TRAILBLAZER-05",
+      "product": "the-trailblazer",
+      "role": "Product gallery 05",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Ví ngang-20261127T022254Z-1-001.zip :: Ví ngang/Ảnh ChatGPT 13_22_09 24 thg 11, 2026-5.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Trailblazer, product photo 5.",
+        "vi": "The Trailblazer, ảnh sản phẩm góc 5."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1448,
+          "h": 1086,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-trailblazer-05.webp"
+          },
+          "kb": {
+            "webp": 263
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-GUARDIAN-01",
+      "product": "the-guardian",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Ví khóa-20261127T022253Z-1-001.zip :: Ví khóa/Ví đựng khóa kéo họa tiết hình học-1.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Guardian, product photo 1.",
+        "vi": "The Guardian, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1536,
+          "h": 1024,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-guardian-01.webp"
+          },
+          "kb": {
+            "webp": 207
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-GUARDIAN-02",
+      "product": "the-guardian",
+      "role": "Product gallery 02",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Ví khóa-20261127T022253Z-1-001.zip :: Ví khóa/Ví đựng đồ họa tiết thổ cẩm nâu-3.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Guardian, product photo 2.",
+        "vi": "The Guardian, ảnh sản phẩm góc 2."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1536,
+          "h": 1024,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-guardian-02.webp"
+          },
+          "kb": {
+            "webp": 167
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-GUARDIAN-03",
+      "product": "the-guardian",
+      "role": "Product gallery 03",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Ví khóa-20261127T022253Z-1-001.zip :: Ví khóa/Túi đựng nâu họa tiết hình học-4.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Guardian, product photo 3.",
+        "vi": "The Guardian, ảnh sản phẩm góc 3."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1536,
+          "h": 1024,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-guardian-03.webp"
+          },
+          "kb": {
+            "webp": 195
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-GUARDIAN-04",
+      "product": "the-guardian",
+      "role": "Product gallery 04",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Ví khóa-20261127T022253Z-1-001.zip :: Ví khóa/Túi nâu Refolks với logo pixel đỏ.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Guardian, product photo 4.",
+        "vi": "The Guardian, ảnh sản phẩm góc 4."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1536,
+          "h": 1024,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-guardian-04.webp"
+          },
+          "kb": {
+            "webp": 241
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-GUARDIAN-05",
+      "product": "the-guardian",
+      "role": "Product gallery 05",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Ví khóa-20261127T022253Z-1-001.zip :: Ví khóa/Ví vải nâu họa tiết hình học-5.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Guardian, product photo 5.",
+        "vi": "The Guardian, ảnh sản phẩm góc 5."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1536,
+          "h": 1024,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-guardian-05.webp"
+          },
+          "kb": {
+            "webp": 140
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-PATHFINDER-01",
+      "product": "the-pathfinder",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Cardholder-20261127T022305Z-1-001.zip :: Cardholder/Ảnh ChatGPT 12_30_36 24 thg 11, 2026-6.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Pathfinder, product photo 1.",
+        "vi": "The Pathfinder, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1254,
+          "h": 1254,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-pathfinder-01.webp"
+          },
+          "kb": {
+            "webp": 252
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-PATHFINDER-02",
+      "product": "the-pathfinder",
+      "role": "Product gallery 02",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Cardholder-20261127T022305Z-1-001.zip :: Cardholder/Ảnh ChatGPT 12_30_41 24 thg 11, 2026-10.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Pathfinder, product photo 2.",
+        "vi": "The Pathfinder, ảnh sản phẩm góc 2."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1254,
+          "h": 1254,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-pathfinder-02.webp"
+          },
+          "kb": {
+            "webp": 230
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-PATHFINDER-03",
+      "product": "the-pathfinder",
+      "role": "Product gallery 03",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Cardholder-20261127T022305Z-1-001.zip :: Cardholder/Ảnh ChatGPT 12_30_40 24 thg 11, 2026-9.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Pathfinder, product photo 3.",
+        "vi": "The Pathfinder, ảnh sản phẩm góc 3."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1254,
+          "h": 1254,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-pathfinder-03.webp"
+          },
+          "kb": {
+            "webp": 247
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-PATHFINDER-04",
+      "product": "the-pathfinder",
+      "role": "Product gallery 04",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Cardholder-20261127T022305Z-1-001.zip :: Cardholder/Ảnh ChatGPT 12_30_37 24 thg 11, 2026-7.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Pathfinder, product photo 4.",
+        "vi": "The Pathfinder, ảnh sản phẩm góc 4."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1254,
+          "h": 1254,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-pathfinder-04.webp"
+          },
+          "kb": {
+            "webp": 261
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-PATHFINDER-05",
+      "product": "the-pathfinder",
+      "role": "Product gallery 05",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Cardholder-20261127T022305Z-1-001.zip :: Cardholder/Ảnh ChatGPT 12_30_38 24 thg 11, 2026-8.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Pathfinder, product photo 5.",
+        "vi": "The Pathfinder, ảnh sản phẩm góc 5."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1254,
+          "h": 1254,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-pathfinder-05.webp"
+          },
+          "kb": {
+            "webp": 238
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-ENVOY-01",
+      "product": "the-envoy",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Cardholder-20261127T022305Z-1-001.zip :: Cardholder/Ảnh ChatGPT 12_30_33 24 thg 11, 2026-2.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Envoy, product photo 1.",
+        "vi": "The Envoy, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1254,
+          "h": 1254,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-envoy-01.webp"
+          },
+          "kb": {
+            "webp": 199
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-ENVOY-02",
+      "product": "the-envoy",
+      "role": "Product gallery 02",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Cardholder-20261127T022305Z-1-001.zip :: Cardholder/Ảnh ChatGPT 12_30_32 24 thg 11, 2026-1.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Envoy, product photo 2.",
+        "vi": "The Envoy, ảnh sản phẩm góc 2."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1254,
+          "h": 1254,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-envoy-02.webp"
+          },
+          "kb": {
+            "webp": 191
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-ENVOY-03",
+      "product": "the-envoy",
+      "role": "Product gallery 03",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Cardholder-20261127T022305Z-1-001.zip :: Cardholder/Ảnh ChatGPT 12_30_34 24 thg 11, 2026-3.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Envoy, product photo 3.",
+        "vi": "The Envoy, ảnh sản phẩm góc 3."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1254,
+          "h": 1254,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-envoy-03.webp"
+          },
+          "kb": {
+            "webp": 206
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-ENVOY-04",
+      "product": "the-envoy",
+      "role": "Product gallery 04",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Cardholder-20261127T022305Z-1-001.zip :: Cardholder/Ảnh ChatGPT 12_30_35 24 thg 11, 2026-4.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Envoy, product photo 4.",
+        "vi": "The Envoy, ảnh sản phẩm góc 4."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1254,
+          "h": 1254,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-envoy-04.webp"
+          },
+          "kb": {
+            "webp": 201
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-ENVOY-05",
+      "product": "the-envoy",
+      "role": "Product gallery 05",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "Cardholder-20261127T022305Z-1-001.zip :: Cardholder/Ảnh ChatGPT 12_30_36 24 thg 11, 2026-5.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Envoy, product photo 5.",
+        "vi": "The Envoy, ảnh sản phẩm góc 5."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 1254,
+          "h": 1254,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-envoy-05.webp"
+          },
+          "kb": {
+            "webp": 172
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-STORYTELLER-01",
+      "product": "the-storyteller",
+      "role": "Product gallery 01",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "TỔNG HỢP 10 SP-20261127T022323Z-1-001.zip :: TỔNG HỢP 10 SP/CHARM RỒNG NHỒI BÔNG_.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Storyteller, product photo 1.",
+        "vi": "The Storyteller, ảnh sản phẩm góc 1."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 380,
+          "h": 308,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-storyteller-01.webp"
+          },
+          "kb": {
+            "webp": 51
+          },
+          "q": {
+            "webp": 89
+          }
+        }
+      ]
+    },
+    {
+      "id": "F3-THE-STORYTELLER-02",
+      "product": "the-storyteller",
+      "role": "Product gallery 02",
+      "sections": ["Shop product card", "Product detail gallery"],
+      "source": "TỔNG HỢP 10 SP-20261127T022323Z-1-001.zip :: TỔNG HỢP 10 SP/CHARM HOA CỌ BẠC.png",
+      "origin": "Owner-supplied product photograph",
+      "alt": {
+        "en": "The Storyteller, product photo 2.",
+        "vi": "The Storyteller, ảnh sản phẩm góc 2."
+      },
+      "variants": [
+        {
+          "kind": "full",
+          "w": 265,
+          "h": 250,
+          "files": {
+            "webp": "/public/images/refolks/products-2026-11/the-storyteller-02.webp"
+          },
+          "kb": {
+            "webp": 30
+          },
+          "q": {
+            "webp": 89
           }
         }
       ]

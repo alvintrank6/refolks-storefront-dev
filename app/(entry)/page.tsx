@@ -4,5 +4,6 @@ import { locales, type Lang } from "../../src/refolks/data";
 
 export default async function Index() {
   const selected = (await cookies()).get("refolks-lang")?.value;
-  redirect(`/${locales.includes(selected as Lang) ? selected : "en"}`);
+  const locale = locales.includes(selected as Lang) ? selected : "en";
+  redirect(`/${locale}/collections/heritage-in-motion`);
 }
