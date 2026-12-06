@@ -10,17 +10,17 @@ import {
 describe("Refolks shopping assistant", () => {
   it("answers with the current catalogue prices and links", async () => {
     const reply = await answerChat("en", "What are the product prices?");
-    expect(reply.text).toContain("The Herald: 3,390,000 VND");
-    expect(reply.text).toContain("The Curator: 3,390,000 VND");
+    expect(reply.text).toContain("The Herald: 3,290,000 VND");
+    expect(reply.text).toContain("The Curator: 3,490,000 VND");
     expect(reply.text).toContain("The Vanguard: 3,590,000 VND");
-    expect(reply.text).toContain("The Navigator: 3,290,000 VND");
+    expect(reply.text).toContain("The Navigator: 3,390,000 VND");
     expect(reply.text).toContain("The Resilient: 3,490,000 VND");
-    expect(reply.text).toContain("The Weaver: 2,890,000 VND");
+    expect(reply.text).toContain("The Weaver: 3,090,000 VND");
     expect(reply.text).toContain("The Sower: 2,890,000 VND");
-    expect(reply.text).toContain("The Trailblazer: 1,290,000 VND");
-    expect(reply.text).toContain("The Guardian: 1,090,000 VND");
+    expect(reply.text).toContain("The Trailblazer: 1,090,000 VND");
+    expect(reply.text).toContain("The Guardian: 1,290,000 VND");
     expect(reply.text).toContain("The Pathfinder: 890,000 VND");
-    expect(reply.text).toContain("The Envoy: 890,000 VND");
+    expect(reply.text).toContain("The Envoy: 790,000 VND");
     expect(reply.text).toContain("The Storyteller");
     expect(reply.text).toContain("Coming soon");
     expect(reply.actions[0]?.href).toBe("/shop");

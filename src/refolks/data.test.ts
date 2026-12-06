@@ -9,17 +9,17 @@ describe("product feedback catalogue", () => {
       products.map((product) => [product.id, product.price]),
     );
     expect(prices).toEqual({
-      "the-herald": 3_390_000,
-      "the-curator": 3_390_000,
+      "the-herald": 3_290_000,
+      "the-curator": 3_490_000,
       "the-vanguard": 3_590_000,
-      "the-navigator": 3_290_000,
+      "the-navigator": 3_390_000,
       "the-resilient": 3_490_000,
-      "the-weaver": 2_890_000,
+      "the-weaver": 3_090_000,
       "the-sower": 2_890_000,
-      "the-trailblazer": 1_290_000,
-      "the-guardian": 1_090_000,
+      "the-trailblazer": 1_090_000,
+      "the-guardian": 1_290_000,
       "the-pathfinder": 890_000,
-      "the-envoy": 890_000,
+      "the-envoy": 790_000,
       "the-storyteller": null,
     });
 

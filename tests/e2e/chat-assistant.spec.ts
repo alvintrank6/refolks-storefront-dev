@@ -13,8 +13,12 @@ test("answers from the current catalogue and switches to the latest message lang
   await page.goto("/vi");
   await page.locator(".rf-chat-trigger").click();
   await page.getByRole("button", { name: "Giá sản phẩm" }).click();
-  await expect(page.locator(".rf-chat-messages")).toContainText("1.590.000₫");
-  await expect(page.locator(".rf-chat-messages")).toContainText("1.890.000₫");
+  await expect(page.locator(".rf-chat-messages")).toContainText("3.290.000₫");
+  await expect(page.locator(".rf-chat-messages")).toContainText("3.490.000₫");
+  await expect(page.locator(".rf-chat-messages")).toContainText("3.090.000₫");
+  await expect(page.locator(".rf-chat-messages")).toContainText("1.090.000₫");
+  await expect(page.locator(".rf-chat-messages")).toContainText("1.290.000₫");
+  await expect(page.locator(".rf-chat-messages")).toContainText("790.000₫");
   await expect(page.locator(".rf-chat-messages")).toContainText("Coming soon");
 
   const input = page.getByRole("textbox", { name: "Viết câu hỏi…" });
@@ -45,18 +49,18 @@ test("redacts card and OTP data from the visible and stored chat history", async
   expect(storedHistory).not.toContain("4111 1111 1111 1111");
 });
 
-test("keeps Coming soon prices hidden and links to newsletter sign-up", async ({
+test("keeps the gift keychain unpriced and links to newsletter sign-up", async ({
   page,
 }) => {
   await page.goto("/en");
   await page.locator(".rf-chat-trigger").click();
   const input = page.getByRole("textbox", { name: "Ask a question…" });
-  await input.fill("What is the price of The Weaver?");
+  await input.fill("What is the price of The Storyteller?");
   await input.press("Enter");
 
   const response = page.locator(".rf-chat-bot").last();
-  await expect(response).toContainText("The Weaver is marked Coming soon");
-  await expect(response).toContainText("cannot be ordered yet");
+  await expect(response).toContainText("The Storyteller is a gift with purchase");
+  await expect(response).toContainText("no separate price");
   await expect(response).not.toContainText("VND");
   await response.getByRole("button", { name: "Newsletter sign-up" }).click();
   await expect(page).toHaveURL(/\/en\/#contact$/);

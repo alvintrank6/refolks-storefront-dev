@@ -21,22 +21,22 @@ test("feedback product photos, prices and Coming soon state work across layouts"
   }
 
   const productPrices: Record<string, string> = {
-    "the-herald": "3.390.000₫",
-    "the-curator": "3.390.000₫",
+    "the-herald": "3.290.000₫",
+    "the-curator": "3.490.000₫",
     "the-vanguard": "3.590.000₫",
-    "the-navigator": "3.290.000₫",
+    "the-navigator": "3.390.000₫",
     "the-resilient": "3.490.000₫",
-    "the-weaver": "2.890.000₫",
+    "the-weaver": "3.090.000₫",
     "the-sower": "2.890.000₫",
-    "the-trailblazer": "1.290.000₫",
-    "the-guardian": "1.090.000₫",
+    "the-trailblazer": "1.090.000₫",
+    "the-guardian": "1.290.000₫",
     "the-pathfinder": "890.000₫",
-    "the-envoy": "890.000₫",
+    "the-envoy": "790.000₫",
   };
   await page.goto("/vi/accessories");
   await expect(page.locator(".rf-shop-grid .rf-product-card")).toHaveCount(5);
   await expect(page.locator(".rf-shop-grid .rf-card-bottom strong")).toHaveText(
-    ["1.290.000₫", "1.090.000₫", "890.000₫", "890.000₫", "Coming soon"],
+    ["1.090.000₫", "1.290.000₫", "890.000₫", "790.000₫", "Coming soon"],
   );
   await expect(
     page.locator(".rf-shop-grid .rf-card-bottom button:disabled"),
